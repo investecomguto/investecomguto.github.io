@@ -32,7 +32,7 @@
           border-bottom: 1px solid var(--api-borda); padding: 0 var(--api-x6); }
   .topo .miolo { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--api-x4); }
   .topo img { height: 30px; width: auto; display: block; }
-  .acao-topo { display: inline-flex; align-items: center; gap: var(--api-x2); height: 36px; padding: 0 var(--api-x4);
+  .acao-topo { display: inline-flex; align-items: center; gap: var(--api-x1); height: 36px; padding: 0 var(--api-x4);
                border-radius: var(--api-canto); background: var(--api-acao); color: var(--api-sobre-escuro);
                font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }
   .acao-topo:hover { background: var(--api-acao-hover); }
@@ -147,6 +147,36 @@
   footer p { margin: 0 0 var(--api-x2); }
   footer img { height: 28px; width: auto; display: block; margin-bottom: var(--api-x6); }
 
+  /* Números da API */
+  .numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--api-x6); margin-top: var(--api-x10); }
+  .numeros div { border-top: 2px solid var(--api-fio); padding-top: var(--api-x4); }
+  .numeros b { display: block; font-family: var(--api-corpo-font-family); font-weight: 700; font-size: 40px; line-height: 1.1;
+               letter-spacing: -0.4px; font-feature-settings: "tnum"; color: var(--api-azul); white-space: nowrap; }
+  .numeros b.destaque { color: var(--api-destaque); }
+  .numeros span { display: block; margin-top: var(--api-x2); font-size: 15px; line-height: 1.5; }
+
+  /* Animações: só com JS ligado e sem pedido de movimento reduzido */
+  .anima .revela { opacity: 0; transform: translateY(24px);
+                   transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
+                   transition-delay: var(--atraso, 0s); }
+  .anima .revela.visivel { opacity: 1; transform: none; }
+  .anima .foto.revela { transform: translateY(24px) scale(.97); }
+  .anima .foto.revela.visivel { transform: none; }
+  .anima .fio { width: 0; transition: width .8s cubic-bezier(.2,.7,.2,1) .2s; }
+  .anima .visivel .fio, .anima .fio.visivel { width: 80px; }
+  .botao, .acao-topo, .olho, details { transition: background-color .2s ease, transform .2s ease; }
+  .botao:hover, .acao-topo:hover { transform: translateY(-2px); }
+  .olho:hover { transform: translateY(-4px); }
+  .olho img { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .olho:hover img { transform: scale(1.08); }
+  .barra-celular.ligada { animation: sobe .5s cubic-bezier(.2,.7,.2,1) .8s both; }
+  @keyframes sobe { from { transform: translateY(100%); } to { transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .anima .revela, .anima .fio { opacity: 1 !important; transform: none !important; width: 80px !important; transition: none !important; }
+    .botao:hover, .acao-topo:hover, .olho:hover, .olho:hover img { transform: none; }
+    .barra-celular.ligada { animation: none; }
+  }
+
   /* Barra fixa no celular: o WhatsApp sempre a um toque */
   .barra-celular { display: none; }
 
@@ -163,6 +193,8 @@
     .olho img { width: 40px; height: 40px; }
     .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--api-x2); }
     .logos div { height: 64px; padding: 0 var(--api-x2); }
+    .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--api-x6) var(--api-x4); margin-top: var(--api-x6); }
+    .numeros b { font-size: 32px; }
     form { padding: var(--api-x6); }
     .tabela { min-width: 0; font-size: 14px; }
     .tabela th { letter-spacing: 1px; font-size: 12px; padding: var(--api-x2); }
@@ -186,49 +218,49 @@
 <main>
 <section class="faixa"><div class="miolo abertura">
   <div>
-    <h1>Descubra quanto a sua carteira rende de verdade, e quanto ela custa.</h1>
-    <p class="linha-fina">Eu olho cada aplicação da sua carteira e te mostro, em uma conversa, o que você paga em taxa e imposto, quanto dá para resgatar rápido e onde está o risco.</p>
-    <div class="assinatura">
+    <h1 class="revela">Descubra quanto a sua carteira rende de verdade, e quanto ela custa.</h1>
+    <p class="linha-fina revela" style="--atraso:.1s">Eu olho cada aplicação da sua carteira e te mostro, em uma conversa, o que você paga em taxa e imposto, quanto dá para resgatar rápido e onde está o risco.</p>
+    <div class="assinatura revela" style="--atraso:.2s">
       <img class="mini" src="assets/augusto.jpg" alt="" width="56" height="56">
       <div><b>Augusto Tissot</b><span>Consultor de investimentos CEA · API Capital</span></div>
     </div>
-    <div class="acoes">
+    <div class="acoes revela" style="--atraso:.3s">
       <a class="botao primario js-whats" href="#analise" data-evento="whatsapp-abertura" hidden>
         <img src="https://design.apicapital.com.br/assets/assinatura/api_capital_assinatura_rede_whatsapp_branco@4x.png" alt="">Pedir pelo WhatsApp</a>
       <a class="botao js-form-abertura primario" href="#analise" data-evento="formulario-abertura">Quero minha análise gratuita</a>
     </div>
-    <ul class="selos">
+    <ul class="selos revela" style="--atraso:.4s">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gratuita, sem compromisso</li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sem pedir senha</li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>A partir de R$ 500 mil investidos</li>
     </ul>
   </div>
-  <img class="foto" src="assets/augusto.jpg" alt="Augusto Tissot, consultor de investimentos" width="1080" height="1350">
+  <img class="foto revela" style="--atraso:.15s" src="assets/augusto.jpg" alt="Augusto Tissot, consultor de investimentos" width="1080" height="1350">
 </div></section>
 
 <section class="faixa cinza"><div class="miolo">
-  <div class="leitura">
+  <div class="leitura revela">
     <h2>As 4 coisas que eu olho em toda carteira</h2>
     <hr class="fio">
     <p>São as perguntas que quase ninguém responde para o investidor, e que mudam o resultado no fim do ano.</p>
   </div>
   <div class="olhos">
-    <div class="olho">
+    <div class="olho revela" style="--atraso:0.0s">
       <img src="https://design.apicapital.com.br/assets/icone/svg/api_capital_icone_renda.svg" alt="">
       <h3>Custo</h3>
       <p>Quanto você paga em taxa de administração, de performance e na diferença entre o que o produto rende e o que chega até você.</p>
     </div>
-    <div class="olho">
+    <div class="olho revela" style="--atraso:0.1s">
       <img src="https://design.apicapital.com.br/assets/icone/svg/api_capital_icone_relatorio.svg" alt="">
       <h3>Imposto</h3>
       <p>Come-cotas, tabela da previdência, isenções que você poderia usar e quanto do rendimento fica com a Receita.</p>
     </div>
-    <div class="olho">
+    <div class="olho revela" style="--atraso:0.2s">
       <img src="https://design.apicapital.com.br/assets/icone/svg/api_capital_icone_prazo.svg" alt="">
       <h3>Liquidez</h3>
       <p>Se você precisasse do dinheiro amanhã, quanto conseguiria resgatar e quanto está travado até 2028 ou depois.</p>
     </div>
-    <div class="olho">
+    <div class="olho revela" style="--atraso:0.3s">
       <img src="https://design.apicapital.com.br/assets/icone/svg/api_capital_icone_risco.svg" alt="">
       <h3>Risco</h3>
       <p>Concentração em um só emissor, crédito privado acima do limite do FGC e o que acontece com a carteira se os juros mudarem.</p>
@@ -237,24 +269,24 @@
 </div></section>
 
 <section class="faixa"><div class="miolo">
-  <div class="leitura">
+  <div class="leitura revela">
     <h2>Como funciona</h2>
     <hr class="fio">
   </div>
   <ol class="passos">
-    <li><h3><b>1.</b> Você me chama</h3><p>Pelo formulário ou pelo WhatsApp. Leva menos de um minuto.</p></li>
-    <li><h3><b>2.</b> Você manda o extrato ou um print das posições</h3><p>Nunca peço senha nem acesso às suas contas. O dinheiro continua onde está.</p></li>
-    <li><h3><b>3.</b> Eu analiso e te mostro numa conversa de 30 minutos</h3><p>Por vídeo ou presencial. Você sai com os números da sua carteira na mão e decide o que fazer, comigo ou sem mim.</p></li>
+    <li class="revela" style="--atraso:0.00s"><h3><b>1.</b> Você me chama</h3><p>Pelo formulário ou pelo WhatsApp. Leva menos de um minuto.</p></li>
+    <li class="revela" style="--atraso:0.12s"><h3><b>2.</b> Você manda o extrato ou um print das posições</h3><p>Nunca peço senha nem acesso às suas contas. O dinheiro continua onde está.</p></li>
+    <li class="revela" style="--atraso:0.24s"><h3><b>3.</b> Eu analiso e te mostro numa conversa de 30 minutos</h3><p>Por vídeo ou presencial. Você sai com os números da sua carteira na mão e decide o que fazer, comigo ou sem mim.</p></li>
   </ol>
 </div></section>
 
 <section class="faixa cinza"><div class="miolo">
-  <div class="leitura">
+  <div class="leitura revela">
     <h2>Quem é pago por quem</h2>
     <hr class="fio">
     <p>São três jeitos de ser atendido em investimentos. Cada um é remunerado de uma forma, e vale saber qual é o seu.</p>
   </div>
-  <div class="tabela-rolagem">
+  <div class="tabela-rolagem revela">
     <table class="tabela">
       <thead><tr><th></th><th>Consultor</th><th>Assessor</th><th>Gerente</th></tr></thead>
       <tbody>
@@ -267,13 +299,19 @@
 </div></section>
 
 <section class="faixa"><div class="miolo">
-  <div class="leitura">
+  <div class="leitura revela">
     <h2>Por que comigo</h2>
     <hr class="fio">
-    <p>Sou consultor de investimentos certificado CEA pela ANBIMA e atuo na API Capital, consultoria de investimentos registrada na CVM. Trabalho com a carteira inteira: renda fixa, fundos, previdência, sucessão e investimentos no exterior.</p>
-    <p>Atendo clientes nas principais instituições do mercado, sem estar preso a nenhuma delas.</p>
+    <p>Sou consultor de investimentos certificado CEA pela ANBIMA e atuo na API Capital, consultoria independente registrada na CVM e entre as 6 principais do país no ranking do BTG Pactual. Trabalho com a carteira inteira: renda fixa, fundos, previdência, sucessão e investimentos no exterior.</p>
   </div>
-  <div class="logos">
+  <div class="numeros">
+    <div class="revela"><b class="destaque" data-conta="1.77" data-casas="2" data-antes="R$ " data-depois=" bi">R$ 1,77 bi</b><span>sob consultoria na API Capital</span></div>
+    <div class="revela" style="--atraso:.1s"><b data-conta="1400" data-depois="+">1.400+</b><span>clientes atendidos</span></div>
+    <div class="revela" style="--atraso:.2s"><b data-conta="20">20</b><span>estados do país</span></div>
+    <div class="revela" style="--atraso:.3s"><b data-conta="6" data-antes="Top ">Top 6</b><span>consultorias no ranking do BTG Pactual</span></div>
+  </div>
+  <p class="revela" style="margin-top:var(--api-x10)">Atendo clientes nas principais instituições do mercado, sem estar preso a nenhuma delas.</p>
+  <div class="logos revela">
     <div><img src="https://design.apicapital.com.br/assets/parceiros/svg/api_capital_parceiro_agora.svg" alt="Ágora" style="height:27px"></div>
     <div><img src="https://design.apicapital.com.br/assets/parceiros/svg/api_capital_parceiro_avenue.svg" alt="Avenue" style="height:20px"></div>
     <div><img src="https://design.apicapital.com.br/assets/parceiros/svg/api_capital_parceiro_brasilprev.svg" alt="Brasilprev" style="height:19px"></div>
@@ -290,7 +328,7 @@
 </div></section>
 
 <section class="faixa escura" id="analise"><div class="miolo pedido">
-  <div>
+  <div class="revela">
     <h2>Peça a sua análise gratuita</h2>
     <hr class="fio">
     <p>Respondo pessoalmente, em até um dia útil. Para quem tem a partir de R$ 500 mil investidos.</p>
@@ -302,7 +340,7 @@
   </div>
 
   <div>
-    <form id="form" novalidate>
+    <form id="form" class="revela" style="--atraso:.15s" novalidate>
       <h3>Ou deixe seu contato que eu te chamo</h3>
       <div class="campo"><label for="nome">Nome</label><input type="text" id="nome" name="nome" autocomplete="name" required></div>
       <div class="campo"><label for="whatsapp">WhatsApp com DDD</label><input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(51) 99999-9999" required></div>
@@ -329,11 +367,11 @@
 </div></section>
 
 <section class="faixa cinza"><div class="miolo">
-  <div class="leitura">
+  <div class="leitura revela">
     <h2>Perguntas frequentes</h2>
     <hr class="fio">
   </div>
-  <div class="perguntas">
+  <div class="perguntas revela">
     <details><summary>A análise é gratuita mesmo?</summary><p>Sim. Você recebe a análise completa sem pagar nada e sem obrigação de contratar. Se fizer sentido seguir comigo depois, a gente conversa sobre a consultoria.</p></details>
     <details><summary>Vou precisar passar senha ou acesso às minhas contas?</summary><p>Nunca. Basta enviar os extratos ou um print das posições. Eu não movimento nada e não peço senha de banco ou corretora.</p></details>
     <details><summary>Preciso tirar o dinheiro de onde ele está?</summary><p>Não. A consultoria funciona com os investimentos onde eles já estão. Eu oriento, e você decide e executa na sua instituição.</p></details>
@@ -345,7 +383,7 @@
 
 <footer><div class="miolo">
   <img src="https://design.apicapital.com.br/assets/logo/svg/api_capital_logo03_azul.svg" alt="API Capital" width="150" height="28">
-  <p>Augusto Tissot · Consultor de investimentos CEA · API Capital Investimentos, consultoria de valores mobiliários registrada na CVM.</p>
+  <p>Augusto Tissot · Consultor de investimentos CEA · API Capital Investimentos, consultoria de valores mobiliários registrada na CVM sob o nº 20.609.</p>
   <p><a href="https://www.instagram.com/investecomguto/">Instagram @investecomguto</a> · <a href="https://apicapital.com.br/cartas">Cartas mensais da API</a> · <a href="https://apicapital.com.br/compliance">Documentos regulatórios</a></p>
   <p>Conteúdo educativo. A análise gratuita não constitui recomendação de investimento.</p>
 </div></footer>
@@ -382,6 +420,32 @@
     document.getElementById('barra-celular').classList.add('ligada');
     const f = document.querySelector('.js-form-abertura');
     f.classList.replace('primario', 'secundario'); f.textContent = 'Prefiro deixar meu contato';
+  }
+
+  // Animações: aparecer ao rolar e números contando
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calmo && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('anima');
+    const fmt = (v, casas) => v.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+    const contar_ = (b) => {
+      const alvo = +b.dataset.conta, casas = +(b.dataset.casas || 0), antes = b.dataset.antes || '', depois = b.dataset.depois || '';
+      const t0 = performance.now(), dur = 1400;
+      const passo = (t) => {
+        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        b.textContent = antes + fmt(alvo * e, casas) + depois;
+        if (k < 1) requestAnimationFrame(passo);
+      };
+      requestAnimationFrame(passo);
+    };
+    const obs = new IntersectionObserver((itens) => {
+      itens.forEach((it) => {
+        if (!it.isIntersecting) return;
+        it.target.classList.add('visivel');
+        it.target.querySelectorAll('[data-conta]').forEach(contar_);
+        obs.unobserve(it.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.revela').forEach((el) => obs.observe(el));
   }
 
   const form = document.getElementById('form');
